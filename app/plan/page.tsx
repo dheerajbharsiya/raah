@@ -3,7 +3,8 @@ import Link from "next/link";
 import { buildPlan, howToStudy, sortResources } from "@/lib/planner";
 import { decodeProfile, encodeProfile, hashString } from "@/lib/profile";
 import { TRACK_BY_ID } from "@/lib/content/tracks";
-import { CITY_MARKET, MARKET_AS_OF, SOURCES, TRACK_MARKET } from "@/lib/content/market";
+import { CITY_MARKET, MARKET_AS_OF, TRACK_MARKET } from "@/lib/content/market";
+import Cites, { SourceList } from "@/components/Cites";
 import Timeline from "@/components/Timeline";
 import Readiness from "@/components/Readiness";
 import ShareBar from "@/components/ShareBar";
@@ -91,6 +92,9 @@ export default function PlanPage({ searchParams }: { searchParams: Search }) {
             <dd className="font-bold">{plan.totalWeeks} weeks (about {plan.monthsNeeded > profile.months ? plan.monthsNeeded : profile.months} months)</dd>
           </div>
         </dl>
+        <p className="mt-3 text-xs text-muted">
+          Hours are our estimates for a beginner. They are not employer requirements, and your pace will differ.
+        </p>
       </section>
 
       {/* Why this track */}
@@ -167,13 +171,13 @@ export default function PlanPage({ searchParams }: { searchParams: Search }) {
                 </summary>
                 <div className="space-y-4 border-t border-line p-4 text-sm">
                   {ps.note && <p className="rounded-lg bg-soft p-2 text-xs">{ps.note}</p>}
-                  <p>{s.why}</p>
+                  <p>{s.why}<Cites ids={s.cites} /></p>
                   <div>
                     <h3 className="mb-1 font-semibold">How to study this</h3>
                     <ul className="list-disc space-y-1 pl-5">{howToStudy(s, profile.style).map((h) => <li key={h}>{h}</li>)}</ul>
                   </div>
                   <div>
-                    <h3 className="mb-1 font-semibold">Free resources</h3>
+                    <h3 className="mb-1 font-semibold">Resources (free to start)</h3>
                     <ul className="space-y-1">
                       {sortResources(s.resources, profile).map((r) => (
                         <li key={r.url + r.title}>
@@ -206,24 +210,20 @@ export default function PlanPage({ searchParams }: { searchParams: Search }) {
 
       {/* Market */}
       <section aria-labelledby="market" className="rounded-2xl border border-line bg-surface p-5">
-        <h2 id="market" className="text-lg font-bold">Market notes ({MARKET_AS_OF})</h2>
+        <h2 id="market" className="text-lg font-bold">Market notes (checked {MARKET_AS_OF})</h2>
         <p className="mt-2 text-sm">
-          <span className="font-semibold">This track:</span> {market.note}{" "}
-          <span className="text-xs text-muted">(Confidence: {market.confidence})</span>
+          <span className="font-semibold">This track:</span> {market.note}
+          <Cites ids={market.cites} />
         </p>
-        <p className="mt-2 text-sm">
-          <span className="font-semibold">{city.label}:</span> {city.note}{" "}
-          <span className="text-xs text-muted">(Confidence: low. Check live listings.)</span>
+        <p className="mt-2 text-sm text-muted">
+          <span className="font-semibold">Not verified:</span> {market.gap}
         </p>
-        <p className="mt-3 text-xs text-muted">
-          Based on public reports:{" "}
-          {SOURCES.map((s, i) => (
-            <span key={s.url}>
-              <a className="underline" href={s.url} target="_blank" rel="noreferrer">{s.title}</a>
-              {i < SOURCES.length - 1 ? "; " : "."}
-            </span>
-          ))}
+        <p className="mt-3 text-sm">
+          <span className="font-semibold">{city.label}:</span> {city.note}
+          <Cites ids={city.cites} />
         </p>
+        <h3 className="mt-4 text-xs font-semibold uppercase tracking-wide text-muted">Sources</h3>
+        <SourceList />
       </section>
     </div>
   );

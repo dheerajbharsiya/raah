@@ -4,8 +4,8 @@ export const TRACKS: Track[] = [
   {
     id: "fullstack-js",
     title: "Full-stack web developer (React + Node)",
-    tagline: "The most common route into a first developer job.",
-    forWhom: "Anyone who wants the widest set of openings in agencies, startups and product teams.",
+    tagline: "A flexible route into a first developer job.",
+    forWhom: "Anyone who wants to learn to build complete web apps.",
     outcome: "Apply for Junior Web Developer, Frontend, Backend (Node) and Full-stack Trainee roles.",
     roles: ["Junior Web Developer", "Frontend Developer (React)", "Node.js Developer", "Full-stack Trainee"],
     skills: [
@@ -80,8 +80,8 @@ export const TRACKS: Track[] = [
   {
     id: "php-laravel",
     title: "PHP / Laravel developer",
-    tagline: "Build on what you already know. Often the quickest route to a local first job.",
-    forWhom: "Students who already know some PHP and want a first job at agencies and small product companies.",
+    tagline: "Build on what you already know.",
+    forWhom: "Students who already know some PHP and want to build job-ready Laravel projects.",
     outcome: "Apply for Junior PHP/Laravel Developer and Web Developer roles. Add JavaScript later to widen your options.",
     roles: ["Junior PHP Developer", "Laravel Developer", "Web Developer (agency)"],
     skills: [

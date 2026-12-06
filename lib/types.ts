@@ -39,7 +39,8 @@ export interface Skill {
   title: string;
   phase: Phase;
   why: string;
-  hours: number; // for a complete beginner
+  cites?: string[]; // ids from lib/content/market.ts SOURCES
+  hours: number; // for a complete beginner (our estimate)
   practice: number; // 0..1 share of time that must be hands-on
   tier: Tier;
   // How this skill's tier changes with the student's target employer type.

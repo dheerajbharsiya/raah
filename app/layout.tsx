@@ -33,8 +33,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </header>
         <main className="mx-auto max-w-4xl px-4 py-8">{children}</main>
         <footer className="no-print mx-auto max-w-4xl px-4 pb-10 pt-4 text-xs text-muted">
-          Raah is a free guide. A plan improves your odds but cannot promise a job. Resource links are third-party
-          pages and may change, so tell us if one breaks.
+          <p>
+            Wrong fact or broken link? Email{" "}
+            <a className="underline" href="mailto:dheerajbharsiya@gmail.com?subject=Raah%20feedback">
+              dheerajbharsiya@gmail.com
+            </a>
+            .
+          </p>
+          <p className="mt-2">
+            Raah is a free guide, not a promise of a job. Hours and checklists are our estimates and rules of thumb.
+            Names of third-party sites belong to their owners. We only link to resources that are free to start, and we
+            do not copy their content.
+          </p>
         </footer>
       </body>
     </html>

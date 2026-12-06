@@ -14,11 +14,11 @@ export function weeklyHoursOf(p: Profile): number {
 
 const ALT_WHY: Record<string, string> = {
   "fullstack-js":
-    "The widest set of openings, and JavaScript, SQL and APIs carry over to AI apps and most other IT paths.",
+    "One language (JavaScript) for browser and server, plus SQL and APIs that carry over to AI apps and other web paths.",
   "ai-apps":
-    "Add LLM apps, RAG and agents on top of web basics. Fastest-growing demand, but you still need the web fundamentals.",
+    "Add LLM apps, RAG and agents on top of web basics. See the market notes for how large AI-led fresher hiring really is.",
   "php-laravel":
-    "Reuses the PHP you already know. Often the quicker route to a first job at local agencies, with fewer openings overall.",
+    "Reuses the PHP you already know, so you reach a job-ready project sooner. Check local openings first. JavaScript is added as an optional next step.",
   "data-analyst":
     "SQL, Excel/Python and dashboards. Less pure coding, a good fit if you like numbers and explaining findings.",
 };
@@ -32,23 +32,23 @@ export function recommendTrack(p: Profile): { id: string; why: string[]; alterna
   if (p.interest === "ai") {
     id = "ai-apps";
     why.push(
-      "You picked AI. Employers hiring freshers for AI work want solid web basics first, so this path builds those and then adds LLM apps, RAG and agents.",
+      "You picked AI. AI apps are built on top of ordinary software skills, so this path builds web basics first and then adds LLM apps, RAG and agents.",
     );
   } else if (p.interest === "data") {
     id = "data-analyst";
-    why.push("You picked data. SQL, Excel/Python and dashboards are the realistic way into a first analyst job.");
+    why.push("You picked data. This path covers SQL, Excel, Python and dashboards, the usual toolkit for entry-level analyst work.");
   } else if (p.interest === "web" && phpKnown && eff < 14) {
     id = "php-laravel";
     why.push(
-      "You already know some PHP and have limited weekly hours. Laravel reuses what you know, which is the quicker way to a first job at local agencies.",
+      "You already know some PHP and have limited weekly hours. Laravel reuses what you know, so you reach a job-ready project sooner. Check local openings before you commit.",
     );
   } else if (p.interest === "web") {
     id = "fullstack-js";
-    why.push("You picked web development. React + Node has the most fresher openings and the skills carry over to AI apps.");
+    why.push("You picked web development. React and Node let you build a whole app in one language, and the skills carry over to AI apps.");
     if (phpKnown) why.push("Your PHP knowledge helps: you already understand servers, forms and databases.");
   } else {
     why.push(
-      "Not sure yet? Full-stack JavaScript has the most openings, and what you learn (JavaScript, SQL, APIs) carries over to AI apps and most other IT paths.",
+      "Not sure yet? Full-stack JavaScript is a flexible start: what you learn (JavaScript, SQL, APIs) carries over to AI apps and other web paths.",
     );
   }
 
@@ -113,7 +113,7 @@ function routineFor(p: Profile): Plan["routine"] {
       : "Type every example yourself. Do not copy-paste until you can write it from memory.",
     "Build more than you watch. For every hour of video or reading, spend at least an hour building.",
     "Stuck rule: struggle for 20 minutes, then search, then ask an AI assistant to explain the error (not write the code), then ask a friend or forum.",
-    "Use AI to learn faster, not to skip learning. Write the first version yourself, because interviewers test understanding.",
+    "Use AI to learn faster, not to skip learning. Write the first version yourself, because you will be asked to explain your code.",
     "Push to GitHub after every study day. A green history is proof of consistency.",
     "If you miss a week, do not restart. Continue from where you stopped. The plan has buffer built in.",
   ];

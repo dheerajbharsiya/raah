@@ -1,17 +1,36 @@
 import Link from "next/link";
-import { SOURCES, MARKET_AS_OF } from "@/lib/content/market";
+import { MARKET_AS_OF } from "@/lib/content/market";
+import Cites, { SourceList } from "@/components/Cites";
 
 const STEPS = [
   { n: "1", t: "Tell us about you", d: "Your hours, college, year, what you already know and what you want. Takes about 2 minutes." },
-  { n: "2", t: "Get a plan that fits", d: "Skills in the right order, week by week, with free resources and a project for every step." },
+  { n: "2", t: "Get a plan that fits", d: "Skills in the right order, week by week, with free-to-start resources and a project for every step." },
   { n: "3", t: "Follow it, tick it off", d: "Track your progress on your phone. Share the plan with a friend or save it as a PDF." },
 ];
 
-const DIFFS = [
+const DIFFS: { t: string; d: React.ReactNode }[] = [
   { t: "Honest about time", d: "If your hours are not enough for 6 months, we say so and show what to cut or how long it really takes." },
-  { t: "Proof over certificates", d: "Every skill ends with something you build and put on GitHub, because that is what employers check." },
+  {
+    t: "Proof over certificates",
+    d: (
+      <>
+        Every skill ends with something you build and put on GitHub, because projects and portfolios are increasingly
+        part of how freshers are screened.
+        <Cites ids={["c360"]} />
+      </>
+    ),
+  },
   { t: "Made for your situation", d: "Tier-3 college, phone-only, Hindi videos, no money: the plan changes for each of these." },
-  { t: "AI is built in, not hype", d: "You learn to build with LLM APIs, RAG and agents, on top of web skills that actually get interviews." },
+  {
+    t: "AI after the basics",
+    d: (
+      <>
+        You learn to build with LLM APIs, RAG and agents, but only after the web basics, because AI-led roles are still
+        a small share of fresher hiring.
+        <Cites ids={["bt"]} />
+      </>
+    ),
+  },
 ];
 
 export default function Home() {
@@ -23,8 +42,8 @@ export default function Home() {
           A 6-month roadmap to your first IT job. Built for <span className="text-brand">your</span> college and your hours.
         </h1>
         <p className="mt-4 max-w-xl text-lg text-muted">
-          Free. No login. Answer a few questions and get a week-by-week plan with the skills employers are hiring for
-          right now, including AI.
+          Free. No login. Answer a few questions and get a week-by-week plan, shaped by what recent hiring reports say
+          about fresher jobs, including AI.
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <Link
@@ -63,21 +82,35 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="market" className="rounded-2xl border border-line bg-soft p-6">
-        <h2 id="market" className="text-xl font-bold">The market, in plain words ({MARKET_AS_OF})</h2>
+        <h2 id="market" className="text-xl font-bold">The market, in plain words (checked {MARKET_AS_OF})</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
-          <li>IT’s share of fresher hiring fell from 32% to 24% this year, even though overall tech demand grew. Employers are choosier.</li>
-          <li>Generative AI and LLM skills are the fastest-growing area (about +26% year on year). Support and manual-testing roles are shrinking.</li>
-          <li>Employers now look at what you have built (proof of work) more than your degree.</li>
+          <li>
+            The IT sector’s share of fresher hiring fell from 32% in 2025 to 24% in 2026, while demand for technology
+            professionals overall grew 10%.
+            <Cites ids={["bt"]} />
+          </li>
+          <li>
+            Overall entry-level hiring was down 10% year on year in July 2026, so fresher hiring is under pressure.
+            <Cites ids={["bt"]} />
+          </li>
+          <li>
+            Generative AI/LLM (+26% year on year) and AI/ML (+22%) are the fastest-growing skill areas. QA/test
+            automation (−2%) and IT support/helpdesk (−3%) are declining.
+            <Cites ids={["ys"]} />
+          </li>
+          <li>
+            AI-led roles are about 4% of fresher hiring, and over half of those are in AI operations (data analysis,
+            prompt engineering, AI operations and testing) rather than building models.
+            <Cites ids={["bt"]} />
+          </li>
+          <li>
+            Nearly six in ten fresher postings prefer or require internship experience, and employers increasingly look
+            at projects and portfolios.
+            <Cites ids={["bt", "c360"]} />
+          </li>
         </ul>
-        <p className="mt-3 text-xs text-muted">
-          Sources:{" "}
-          {SOURCES.map((s, i) => (
-            <span key={s.url}>
-              <a className="underline" href={s.url} target="_blank" rel="noreferrer">{s.title}</a>
-              {i < SOURCES.length - 1 ? "; " : "."}
-            </span>
-          ))}
-        </p>
+        <h3 className="mt-4 text-xs font-semibold uppercase tracking-wide text-muted">Sources</h3>
+        <SourceList />
       </section>
 
       <section className="text-center">

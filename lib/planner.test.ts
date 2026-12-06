@@ -4,6 +4,8 @@ import { SKILLS, SKILL_BY_ID } from "./content/skills.ts";
 import { TRACKS } from "./content/tracks.ts";
 import { buildPlan, recommendTrack, weeklyHoursOf, BUFFER } from "./planner.ts";
 import { DEFAULT_PROFILE, decodeProfile, encodeProfile, sanitizeProfile } from "./profile.ts";
+import { CITY_MARKET, SOURCES, TRACK_MARKET } from "./content/market.ts";
+import { readFileSync } from "node:fs";
 import type { Profile } from "./types.ts";
 
 const withProfile = (o: Partial<Profile>): Profile => sanitizeProfile({ ...DEFAULT_PROFILE, ...o });
@@ -141,4 +143,24 @@ test("profile encoding round-trips and garbage never crashes", () => {
   assert.equal(wild.year, DEFAULT_PROFILE.year);
   assert.equal(wild.interest, "not-sure");
   assert.equal(wild.known.javascript, 0);
+});
+
+test("sources: every citation points to a listed https source", () => {
+  const ids = new Set(SOURCES.map((s) => s.id));
+  assert.equal(ids.size, SOURCES.length);
+  for (const s of SOURCES) assert.match(s.url, /^https:\/\//, s.id);
+  for (const s of SKILLS) for (const c of s.cites ?? []) assert.ok(ids.has(c), `${s.id} cites unknown ${c}`);
+  for (const [k, m] of Object.entries(TRACK_MARKET)) for (const c of m.cites) assert.ok(ids.has(c), `${k} cites unknown ${c}`);
+  for (const [k, m] of Object.entries(CITY_MARKET)) for (const c of m.cites) assert.ok(ids.has(c), `${k} cites unknown ${c}`);
+  for (const t of TRACKS) assert.ok(TRACK_MARKET[t.id], `no market note for ${t.id}`);
+  // Any note that quotes a figure must cite a source.
+  for (const [k, m] of Object.entries(TRACK_MARKET)) if (/\d/.test(m.note)) assert.ok(m.cites.length > 0, `${k} has a figure but no citation`);
+  for (const [k, m] of Object.entries(CITY_MARKET)) if (/\d+%/.test(m.note)) assert.ok(m.cites.length > 0, `${k} has a figure but no citation`);
+});
+
+test("sources: skill and track copy contains no percentage figures", () => {
+  for (const f of ["./content/skills.ts", "./content/tracks.ts"]) {
+    const text = readFileSync(new URL(f, import.meta.url), "utf8");
+    assert.ok(!/\d\s?%/.test(text), `${f} contains a percentage; move figures to market.ts with a citation`);
+  }
 });

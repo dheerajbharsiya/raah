@@ -8,7 +8,7 @@ export default function Readiness({ items, storageKey }: { items: string[]; stor
   return (
     <div>
       <p className="mb-2 text-sm text-muted">
-        {done} of {items.length} ticked. When most of these are true, you are ready to apply. Do not wait for all of them.
+        {done} of {items.length} ticked. When most of these are true, you are ready to apply. Do not wait for all of them. These are our rules of thumb, not employer requirements.
       </p>
       <ul className="space-y-1">
         {items.map((t, i) => (
