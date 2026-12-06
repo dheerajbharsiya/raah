@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 251 248 243;
+  --surface: 255 255 255;
+  --ink: 27 26 23;
+  --muted: 99 93 84;
+  --line: 231 224 213;
+  --brand: 194 65 12;
+  --brand-ink: 255 255 255;
+  --soft: 253 237 224;
+  --ok: 21 128 61;
+  --warn: 161 98 7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: 20 19 17;
+    --surface: 29 27 24;
+    --ink: 243 239 232;
+    --muted: 168 160 148;
+    --line: 54 50 44;
+    --brand: 251 146 60;
+    --brand-ink: 27 26 23;
+    --soft: 52 36 24;
+    --ok: 74 222 128;
+    --warn: 250 204 21;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--ink));
+  -webkit-text-size-adjust: 100%;
+}
+
+summary {
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Make the PDF / print version clean and readable. */
+@media print {
+  :root {
+    --bg: 255 255 255;
+    --surface: 255 255 255;
+    --ink: 0 0 0;
+    --muted: 70 70 70;
+    --line: 200 200 200;
+  }
+  .no-print {
+    display: none !important;
+  }
+  details {
+    break-inside: avoid;
+  }
+  a {
+    text-decoration: underline;
+  }
+}
